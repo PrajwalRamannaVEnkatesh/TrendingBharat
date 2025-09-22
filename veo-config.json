@@ -1,0 +1,81 @@
+{
+  "google_veo": {
+    "api_endpoint": "https://generativelanguage.googleapis.com/v1/models/veo-2:generateVideo",
+    "alternative_endpoint": "https://aiplatform.googleapis.com/v1/projects/YOUR_PROJECT_ID/locations/us-central1/publishers/google/models/veo-2:predict",
+    "request_config": {
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer {{google_access_token}}"
+      },
+      "body_structure": {
+        "prompt": "{{video_generation_prompt}}",
+        "duration_seconds": 5,
+        "aspect_ratio": "16:9",
+        "resolution": "1080p",
+        "frame_rate": 30,
+        "quality": "high",
+        "style_preset": "cinematic"
+      }
+    },
+    "wait_time": {
+      "initial_wait": 180,
+      "max_wait": 600,
+      "check_interval": 30,
+      "timeout": 900
+    },
+    "video_settings": {
+      "duration_options": [5, 10, 15, 30],
+      "aspect_ratios": ["16:9", "9:16", "1:1"],
+      "quality_levels": ["standard", "high", "premium"],
+      "formats": ["mp4", "webm"]
+    }
+  },
+  "video_processing": {
+    "download_settings": {
+      "timeout": 300,
+      "retry_attempts": 3,
+      "retry_delay": 30,
+      "chunk_size": 1048576
+    },
+    "validation": {
+      "min_duration": 3,
+      "max_duration": 60,
+      "min_file_size": 100000,
+      "max_file_size": 104857600,
+      "allowed_formats": ["mp4", "webm", "mov"],
+      "quality_check": true
+    },
+    "optimization": {
+      "compress_for_youtube": true,
+      "target_bitrate": "2000k",
+      "audio_bitrate": "128k",
+      "codec": "h264"
+    }
+  },
+  "error_handling": {
+    "retry_logic": {
+      "max_retries": 3,
+      "backoff_strategy": "exponential",
+      "base_delay": 30
+    },
+    "fallback_options": {
+      "use_stock_footage": false,
+      "use_image_slideshow": true,
+      "skip_video_generation": false
+    },
+    "error_codes": {
+      "quota_exceeded": "QUOTA_EXCEEDED",
+      "invalid_prompt": "INVALID_PROMPT",
+      "generation_failed": "GENERATION_FAILED",
+      "timeout": "TIMEOUT",
+      "network_error": "NETWORK_ERROR"
+    }
+  },
+  "monitoring": {
+    "log_requests": true,
+    "track_generation_time": true,
+    "monitor_success_rate": true,
+    "alert_on_failures": true
+  }
+}

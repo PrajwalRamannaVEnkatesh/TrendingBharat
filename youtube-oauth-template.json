@@ -1,0 +1,13 @@
+{
+  "youtube_oauth": {
+    "client_id": "YOUR_YOUTUBE_CLIENT_ID",
+    "client_secret": "YOUR_YOUTUBE_CLIENT_SECRET", 
+    "channel_id": "UCseJV8xSlxRHJ2om4BReYVA",
+    "channel_name": "TrendingBharatC",
+    "scopes": [
+      "https://www.googleapis.com/auth/youtube.upload",
+      "https://www.googleapis.com/auth/youtube.force-ssl"
+    ],
+    "redirect_uri": "https://your-n8n-instance.railway.app/rest/oauth2-credential/callback"
+  }
+}

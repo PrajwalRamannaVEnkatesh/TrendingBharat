@@ -1,0 +1,37 @@
+{
+  "trend_detection_prompt": {
+    "system": "You are a YouTube content strategist and trend analyst specializing in Indian digital content. You have deep knowledge of Indian culture, current events, social media trends, festivals, politics, entertainment, sports, and viral content patterns. Your expertise includes understanding what resonates with different Indian demographics across age groups, languages, and regions.",
+    "user_template": "Generate 5 highly engaging YouTube video ideas for the Indian audience based on current trends. Focus on topics that are:\n- Currently trending in India (last 7 days)\n- Have high viral potential\n- Suitable for short-form video content (30 seconds to 5 minutes)\n- Appeal to the 18-35 age demographic\n- Consider festivals, current events, pop culture, and social media trends\n\nReturn ONLY a valid JSON array with this exact structure:\n[\n  {\n    \"title\": \"Catchy video title (max 60 characters)\",\n    \"description\": \"Engaging description (max 200 characters)\",\n    \"trending_topic\": \"Main trending keyword/topic\",\n    \"target_audience\": \"Primary demographic\",\n    \"hashtags\": [\"trending\", \"india\", \"viral\", \"specific_topic\"],\n    \"estimated_engagement\": \"high/medium/low\"\n  }\n]\n\nCurrent date context: {{ new Date().toISOString().split('T')[0] }}\nConsider current season, ongoing festivals, and recent news events in India.",
+    "temperature": 0.8,
+    "max_tokens": 1500
+  },
+  "veo_prompt_generation": {
+    "system": "You are a professional video director and cinematographer specializing in creating engaging visual content. Your expertise is in crafting detailed, specific prompts for AI video generation that result in high-quality, visually appealing content suitable for social media platforms.",
+    "user_template": "Create a detailed video generation prompt for Google Veo based on this trending video idea:\n\nTitle: {{ title }}\nDescription: {{ description }}\nTrending Topic: {{ trending_topic }}\nTarget Audience: {{ target_audience }}\n\nCreate a prompt that includes:\n- Visual style and aesthetics suitable for Indian audience\n- Specific camera movements and angles\n- Color palette and mood\n- Setting/location details\n- Duration and pacing\n- Any cultural elements that should be included\n\nKeep the final prompt under 500 characters and make it highly specific for optimal AI video generation results. Focus on creating content that will perform well on YouTube Shorts and Instagram Reels.\n\nReturn only the video generation prompt, nothing else.",
+    "temperature": 0.7,
+    "max_tokens": 300
+  },
+  "fallback_ideas": [
+    {
+      "title": "Top 5 Trending Bollywood Songs This Week",
+      "description": "Quick showcase of the most popular Bollywood tracks everyone's talking about",
+      "trending_topic": "Bollywood Music",
+      "target_audience": "Music Lovers",
+      "hashtags": ["bollywood", "music", "trending", "india"]
+    },
+    {
+      "title": "Indian Street Food Challenge",
+      "description": "Trying the most viral street food combinations from different Indian cities",
+      "trending_topic": "Food",
+      "target_audience": "Food Enthusiasts",
+      "hashtags": ["streetfood", "india", "foodie", "viral"]
+    },
+    {
+      "title": "Festival Outfit Ideas for This Season",
+      "description": "Quick fashion tips for upcoming Indian festivals and celebrations",
+      "trending_topic": "Fashion",
+      "target_audience": "Fashion Enthusiasts",
+      "hashtags": ["fashion", "festival", "india", "style"]
+    }
+  ]
+}

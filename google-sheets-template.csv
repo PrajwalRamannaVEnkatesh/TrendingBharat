@@ -1,0 +1,4 @@
+id,title,description,trending_topic,target_audience,created_at,status,video_url,youtube_url,uploaded_at,error_message,error_at
+2024-01-20-1,Sample Video Title,Sample description for trending video,Bollywood,Young Adults,2024-01-20T10:00:00Z,generated,,,,,
+2024-01-20-2,Sample Video Title 2,Another sample description,Technology,Tech Enthusiasts,2024-01-20T10:00:00Z,uploaded,https://storage.googleapis.com/video.mp4,https://youtube.com/watch?v=ABC123,2024-01-20T10:30:00Z,,
+2024-01-20-3,Sample Video Title 3,Failed generation example,Cricket,Sports Fans,2024-01-20T10:00:00Z,error,,,,"Video generation failed",2024-01-20T10:15:00Z

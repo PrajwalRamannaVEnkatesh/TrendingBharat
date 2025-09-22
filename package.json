@@ -1,0 +1,37 @@
+{
+  "name": "trendingbharat-automation",
+  "version": "1.0.0",
+  "description": "AI-powered YouTube automation for TrendingBharatC channel - generates 4 trending videos daily using OpenAI, Google Veo 2, and n8n workflows",
+  "main": "index.js",
+  "scripts": {
+    "start": "./node_modules/.bin/n8n start",
+    "dev": "./node_modules/.bin/n8n start --tunnel",
+    "build": "echo 'No build needed'",
+    "setup": "./setup.sh"
+  },
+  "dependencies": {
+    "google-auth-library": "^9.4.0",
+    "n8n": "^1.111.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "n8n",
+    "youtube",
+    "automation",
+    "ai",
+    "video-generation",
+    "trending-content"
+  ],
+  "author": "Prajwal Ramannavenkatesh",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/PrajwalRamannaVEnkatesh/TrendingBharat.git"
+  },
+  "bugs": {
+    "url": "https://github.com/PrajwalRamannaVEnkatesh/TrendingBharat/issues"
+  },
+  "homepage": "https://github.com/PrajwalRamannaVEnkatesh/TrendingBharat#readme"
+}
